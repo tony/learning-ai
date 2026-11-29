@@ -135,6 +135,7 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
     type Array = NDArray[np.float64]
+    type Centres = np.ndarray[tuple[int, int], np.dtype[np.float64]]
     type Labels = NDArray[np.int64]
     type GradFn = Callable[[Array, Array], Array]
 
@@ -441,7 +442,7 @@ def tsne(
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
-def axis_centres(positions: Sequence[float], dim: int) -> Array:
+def axis_centres(positions: Sequence[float], dim: int) -> Centres:
     """
     Return one centre per position, each on the first axis of ``dim``-D space.
 
@@ -456,7 +457,7 @@ def axis_centres(positions: Sequence[float], dim: int) -> Array:
 
 
 def blobs(
-    centres: Array, sizes: Sequence[int], sigmas: Sequence[float], seed: int = 0
+    centres: Centres, sizes: Sequence[int], sigmas: Sequence[float], seed: int = 0
 ) -> tuple[Array, Labels]:
     """
     Return Gaussian clusters and their labels.
