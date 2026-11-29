@@ -251,9 +251,15 @@ def derivative(f: Callable[[torch.Tensor], torch.Tensor], x: float) -> float:
 
     >>> derivative(lambda t: t**3 + 2 * t, 2.0)
     14.0
+    >>> derivative(lambda t: torch.ones_like(t, requires_grad=True), 2.0)
+    Traceback (most recent call last):
+        ...
+    ValueError: The output must depend on the input tensor.
     """
     t = torch.tensor(x, dtype=torch.float64, requires_grad=True)
     f(t).backward()
+    if t.grad is None:
+        raise ValueError("The output must depend on the input tensor.")
     return float(t.grad.item())
 
 
@@ -277,6 +283,8 @@ def loss_and_grad_torch(w: Array, b: float, X: Array, y: Array, device: str = "c
     y_t = torch.as_tensor(y, dtype=torch.float64, device=device)
     loss = torch.nn.functional.binary_cross_entropy_with_logits(x_t @ w_t + b_t, y_t)
     loss.backward()
+    if w_t.grad is None or b_t.grad is None:
+        raise RuntimeError("Autograd did not compute the weight and bias gradients.")
     grad_w = np.asarray(w_t.grad.cpu().numpy(), dtype=np.float64)
     return float(loss.item()), grad_w, float(b_t.grad.item())
 
