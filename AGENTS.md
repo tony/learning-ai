@@ -16,8 +16,8 @@ was asked for.
 | `notes/LESSON_TEMPLATE.md`   | What to edit in a new lesson, and its quality gates. |
 | `notes/lesson_plan.md`       | Curriculum order, prerequisites, and per-lesson scope. |
 | `notes/libs/`                | Reference notes on library usage patterns.         |
-| `.github/workflows/tests.yml`| CI: ruff check, ruff format --check, mypy, pytest. |
-| `pyproject.toml`             | Project metadata; ruff, mypy, and pytest config.   |
+| `.github/workflows/tests.yml`| CI: ruff check, ruff format --check, ty, pytest. |
+| `pyproject.toml`             | Project metadata; ruff, ty, and pytest config.   |
 
 ## Which policy applies
 
@@ -44,8 +44,8 @@ stated twice, the file listed above is the one that governs.
 
 New lessons start from `notes/lesson_template.py`; lesson implementations
 live only in `src/`. `notes/` is reference material — templates and
-planning — never lesson code. `mypy --strict` and `requires-python
->=3.14,<4.0` apply to everything under `src/`.
+planning — never lesson code. `./scripts/typecheck` and `requires-python
+>=3.14,<4.0` apply to the lessons and the runnable template.
 
 ## References
 

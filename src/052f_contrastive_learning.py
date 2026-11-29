@@ -109,7 +109,7 @@ Quality Gates
     uv run pytest src/052f_contrastive_learning.py
     uv run ruff check src/052f_contrastive_learning.py
     uv run ruff format --check src/052f_contrastive_learning.py
-    uv run mypy --strict src/052f_contrastive_learning.py
+    ./scripts/typecheck src/052f_contrastive_learning.py
 
 Module Doctests
 ---------------

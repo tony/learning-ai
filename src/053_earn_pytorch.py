@@ -61,10 +61,9 @@ Power-Up (this lesson — PyTorch):
 
 Dependencies
 ------------
-PyPI carries no torch wheel for Python 3.15, which CI runs, so torch is not a
-project dependency. The PEP 723 header above installs it from PyTorch's CPU
-index; run this file with ``uv run --script``. ``src/conftest.py`` keeps pytest
-from importing it where torch is absent.
+The project environment runs the NumPy lessons. The PEP 723 header above
+installs torch from PyTorch's CPU index. Run this file with ``uv run --script``.
+``src/conftest.py`` keeps pytest from importing it where torch is absent.
 
 Complexity Analysis
 -------------------
@@ -88,7 +87,7 @@ Quality Gates
     uv run --script src/053_earn_pytorch.py --doctest-only
     uv run ruff check src/053_earn_pytorch.py
     uv run ruff format --check src/053_earn_pytorch.py
-    uv run mypy src/053_earn_pytorch.py
+    ./scripts/typecheck src/053_earn_pytorch.py
 
 Module Doctests
 ---------------

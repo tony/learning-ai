@@ -101,7 +101,7 @@ Quality Gates
     uv run pytest src/052g_tsne_pitfalls.py
     uv run ruff check src/052g_tsne_pitfalls.py
     uv run ruff format --check src/052g_tsne_pitfalls.py
-    uv run mypy --strict src/052g_tsne_pitfalls.py
+    ./scripts/typecheck src/052g_tsne_pitfalls.py
 
 Module Doctests
 ---------------

@@ -115,7 +115,7 @@ Quality Gates
     uv run pytest src/052e_activation_atlas.py
     uv run ruff check src/052e_activation_atlas.py
     uv run ruff format --check src/052e_activation_atlas.py
-    uv run mypy --strict src/052e_activation_atlas.py
+    ./scripts/typecheck src/052e_activation_atlas.py
 
 Module Doctests
 ---------------

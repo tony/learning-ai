@@ -175,13 +175,12 @@ $ uv run pytest
 ```
 
 [`053_earn_pytorch.py`](src/053_earn_pytorch.py) installs torch from
-PyTorch's CPU index through its own header, because PyPI has no torch wheel for
-Python 3.15. `pytest` skips it when torch is not installed; run it with
-`uv run --script`.
+PyTorch's CPU index through its own header. Run it with `uv run --script`.
+Project pytest skips this lesson when torch is absent.
 
 ## Requirements
 
-- Python 3.14 or newer. CI runs Python 3.15.
+- Python 3.14 or newer. CI runs Python 3.14 and 3.15.
 - [`uv`](https://docs.astral.sh/uv/). All tooling here runs through it, and it
   installs each lesson's dependencies from the lesson's header.
 

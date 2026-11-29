@@ -16,7 +16,7 @@ the map of what is where, are in [AGENTS.md](../AGENTS.md).
 $ uv sync --all-extras --dev
 ```
 
-This installs the dev dependency group — pytest, ruff, mypy — and provisions
+This installs the dev dependency group — pytest, Ruff, ty — and provisions
 a `.venv`. `requires-python` is `>=3.14,<4.0`; `uv` provisions that
 interpreter for you if it is not already installed.
 
@@ -37,13 +37,14 @@ $ uv run ruff check . --fix --show-fixes
 Type-check:
 
 ```console
-$ uv run mypy .
+$ ./scripts/typecheck
 ```
 
-The `.` argument matters: `[tool.mypy]` sets `files = ["src/"]`, and until a
-lesson exists there, a bare `uv run mypy` fails with "There are no .py[i]
-files in directory 'src'". Passing `.` explicitly, as CI does, checks
-`notes/` too and succeeds regardless of what `src/` holds.
+The command checks `src/` and the runnable template under `notes/`. It syncs
+the autograd lesson’s PEP 723 lock and tells ty where to find that interpreter.
+PyTorch stays in the script environment. Ordinary project installs need only
+NumPy to run the lessons that use it. Set `UV_PYTHON=3.14` or `3.15` to choose
+the interpreter.
 
 Test:
 
@@ -67,11 +68,8 @@ are in [WRITING.md](WRITING.md#documented-examples-that-run).
 Before claiming a test or a gate works, show it failing. A gate that has
 never been red is an assumption.
 
-CI (`.github/workflows/tests.yml`) runs these same four commands — `ruff
-check`, `ruff format --check`, `mypy .`, and `pytest` (invoked there as `uv
-run py.test`) — on Python 3.15. It then runs the doctests of
-`src/053_earn_pytorch.py` with the `--script` command above, which installs
-torch from its own PEP 723 header. It is the order of record.
+CI runs Ruff, the type check and pytest on Python 3.14 and 3.15, then executes
+the autograd lesson’s doctests with its locked CPU build of PyTorch.
 
 ## Tests
 

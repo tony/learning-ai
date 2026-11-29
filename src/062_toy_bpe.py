@@ -93,7 +93,7 @@ Quality Gates
     uv run pytest src/062_toy_bpe.py
     uv run ruff check src/062_toy_bpe.py
     uv run ruff format --check src/062_toy_bpe.py
-    uv run mypy --strict src/062_toy_bpe.py
+    ./scripts/typecheck src/062_toy_bpe.py
 
 Module Doctests
 ---------------

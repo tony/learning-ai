@@ -7,7 +7,7 @@ Guidelines:
 - Name lessons with a numeric prefix (e.g., `src/001_intro.py`).
 - We require **`uv`**. Prefer running lessons via `uv run python src/001_intro.py`.
 - Include **doctests** (pytest runs them via `--doctest-modules`) and keep output stable.
-- Keep type hints compatible with **`mypy --strict`**.
+- Keep type hints compatible with **`./scripts/typecheck`**.
 - Use **NumPy** docstring convention for function docstrings.
 - Include clear **time/space complexity** notes where applicable.
 - If output can vary (timing, concurrency), use doctest ellipses:
@@ -83,5 +83,5 @@ Executable shebang style is also supported:
 uv run pytest --doctest-modules lesson.py -v   # Gate 1: Correctness
 uv run ruff check lesson.py                    # Gate 2: Lint
 uv run ruff format --check lesson.py           # Gate 2: Format
-uv run mypy --strict lesson.py                 # Gate 3: Types
+./scripts/typecheck lesson.py                  # Gate 3: Types
 ```

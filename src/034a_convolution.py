@@ -88,7 +88,7 @@ Quality Gates
     uv run pytest src/034a_convolution.py
     uv run ruff check src/034a_convolution.py
     uv run ruff format --check src/034a_convolution.py
-    uv run mypy --strict src/034a_convolution.py
+    ./scripts/typecheck src/034a_convolution.py
 
 Module Doctests
 ---------------

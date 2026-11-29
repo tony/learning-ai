@@ -104,7 +104,7 @@ Quality Gates
     uv run pytest src/052b_sparse_autoencoders.py
     uv run ruff check src/052b_sparse_autoencoders.py
     uv run ruff format --check src/052b_sparse_autoencoders.py
-    uv run mypy --strict src/052b_sparse_autoencoders.py
+    ./scripts/typecheck src/052b_sparse_autoencoders.py
 
 Module Doctests
 ---------------
