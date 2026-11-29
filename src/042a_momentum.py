@@ -77,7 +77,7 @@ Quality Gates
     uv run pytest src/042a_momentum.py
     uv run ruff check src/042a_momentum.py
     uv run ruff format --check src/042a_momentum.py
-    uv run mypy --strict src/042a_momentum.py
+    ./scripts/typecheck src/042a_momentum.py
 
 Module Doctests
 ---------------

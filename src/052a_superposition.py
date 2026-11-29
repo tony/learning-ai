@@ -89,7 +89,7 @@ Quality Gates
     uv run pytest src/052a_superposition.py
     uv run ruff check src/052a_superposition.py
     uv run ruff format --check src/052a_superposition.py
-    uv run mypy --strict src/052a_superposition.py
+    ./scripts/typecheck src/052a_superposition.py
 
 Module Doctests
 ---------------

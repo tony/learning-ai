@@ -209,22 +209,22 @@ if __name__ == "__main__":
   - **stdlib Pain**: Manual policing, inconsistency.
   - **Power-Up**: Fixes style before bugs.
   - **Resource**: [ruff docs](https://github.com/charliermarsh/ruff).
-  - **Demo Prompt**: (Greet/sum with hints; bad_function to fail ruff/mypy; main prints validation commands.)
+  - **Demo Prompt**: (Greet/sum with hints; bad_function to fail ruff/ty; main prints validation commands.)
   - **Practice Tips**: Introduce 5 lints; fix all; add "no print in code" rule.
-- **Lesson 0.5: mypy — Structural Integrity**
+- **Lesson 0.5: ty — Structural Integrity**
   - **Objectives**: Catch type errors pre-runtime; typed APIs.
   - **Prerequisites**: 0.4.
   - **Estimated Time**: 1-2 hours.
   - **Key Subtopics**:
     - Hints: `def add(a: int, b: int) -> int`.
-    - Run: `mypy lesson.py`.
+    - Run: `./scripts/typecheck lesson.py`.
     - Protocol for interfaces (e.g., Tokenizer).
-  - **The Big Idea**: mypy turns runtime TypeErrors to compile-time.
+  - **The Big Idea**: ty can catch type mismatches before a lesson runs.
   - **Analogy**: Engineer checking blueprints – pipes standardized threads.
   - **stdlib Pain**: Runtime surprises late.
   - **Power-Up**: Errors caught before run.
-  - **Resource**: [mypy docs](https://github.com/python/mypy).
-  - **Demo Prompt**: (Greet/sum with hints/Protocol; bad_function to fail mypy; main prints gates.)
+  - **Resource**: [ty docs](https://docs.astral.sh/ty/).
+  - **Demo Prompt**: (Greet/sum with hints/Protocol; bad_function to fail ty; main prints gates.)
   - **Practice Tips**: Type parsing function, catch mismatch; Protocol for Tokenizer (reuse later).
 - **Lesson 0.6: Reproducibility + JSONL Logging**
   - **Objectives**: Seed randomness; log configs/results.
@@ -1787,6 +1787,6 @@ Built side quests, each with a full entry after its parent lesson:
 - **8.2a: Grokking on Modular Addition** (after Lesson 8.2): `src/082a_grokking.py`.
 #### Final Tips
 - **Projects**: Hands-on Python scripts building systems (e.g., capstone CLI for goal planning with mind maps/agents).
-- **Resources**: uv/pytest/ruff/mypy docs, "Hands-On ML" book, Andrew Ng courses, Karpathy videos, papers (e.g., Attention All You Need).
-- **Assessment**: Run pytest/ruff/mypy per lesson.
+- **Resources**: uv/pytest/ruff/ty docs, "Hands-On ML" book, Andrew Ng courses, Karpathy videos, papers (e.g., Attention All You Need).
+- **Assessment**: Run pytest/ruff/ty per lesson.
 - **Next**: Scale to distributed systems/web apps.

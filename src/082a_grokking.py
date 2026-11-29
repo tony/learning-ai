@@ -94,7 +94,7 @@ Quality Gates
     uv run pytest src/082a_grokking.py
     uv run ruff check src/082a_grokking.py
     uv run ruff format --check src/082a_grokking.py
-    uv run mypy --strict src/082a_grokking.py
+    ./scripts/typecheck src/082a_grokking.py
 
 Module Doctests
 ---------------

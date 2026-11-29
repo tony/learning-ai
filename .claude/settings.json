@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run ruff check . --fix --show-fixes; uv run ruff format .; uv run mypy; uv run py.test"
+            "command": "uv run ruff check . --fix --show-fixes && uv run ruff format . && ./scripts/typecheck && uv run py.test"
           }
         ]
       }

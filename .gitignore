@@ -38,7 +38,6 @@ htmlcov/
 .pytest_cache/
 
 # Type checking / lint caches
-.mypy_cache/
 .ruff_cache/
 
 # Editors

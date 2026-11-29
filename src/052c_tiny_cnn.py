@@ -94,7 +94,7 @@ Quality Gates
     uv run pytest src/052c_tiny_cnn.py
     uv run ruff check src/052c_tiny_cnn.py
     uv run ruff format --check src/052c_tiny_cnn.py
-    uv run mypy --strict src/052c_tiny_cnn.py
+    ./scripts/typecheck src/052c_tiny_cnn.py
 
 Module Doctests
 ---------------

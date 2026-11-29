@@ -121,7 +121,7 @@ Quality Gates
     uv run pytest src/073a_attention_scoring.py
     uv run ruff check src/073a_attention_scoring.py
     uv run ruff format --check src/073a_attention_scoring.py
-    uv run mypy --strict src/073a_attention_scoring.py
+    ./scripts/typecheck src/073a_attention_scoring.py
 
 Module Doctests
 ---------------

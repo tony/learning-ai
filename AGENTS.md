@@ -16,8 +16,8 @@ was asked for.
 | `notes/LESSON_TEMPLATE.md`   | What to edit in a new lesson, and its quality gates. |
 | `notes/lesson_plan.md`       | Curriculum order, prerequisites, and per-lesson scope. |
 | `notes/libs/`                | Reference notes on library usage patterns.         |
-| `.github/workflows/tests.yml`| CI: ruff check, ruff format --check, mypy, pytest. |
-| `pyproject.toml`             | Project metadata; ruff, mypy, and pytest config.   |
+| `.github/workflows/tests.yml`| CI: ruff check, ruff format --check, ty, pytest. |
+| `pyproject.toml`             | Project metadata; ruff, ty, and pytest config.   |
 
 ## Which policy applies
 
@@ -44,8 +44,25 @@ stated twice, the file listed above is the one that governs.
 
 New lessons start from `notes/lesson_template.py`; lesson implementations
 live only in `src/`. `notes/` is reference material — templates and
-planning — never lesson code. `mypy --strict` and `requires-python
->=3.14,<4.0` apply to everything under `src/`.
+planning — never lesson code. `./scripts/typecheck` and `requires-python
+>=3.14,<4.0` apply to the lessons and the runnable template.
+
+## Python typing
+
+Give callers the most precise signature that covers supported behavior. Use
+`object` for a parameter only when every value is valid or when the function
+accepts unknown input for validation. Narrow unknown values before using them.
+Reserve `Any` for an inherently dynamic interface where Python cannot express
+the input contract. Explain the reason there and keep unchecked values out of
+the rest of the API.
+
+Before weakening a type, inspect real callers and try a precise alternative.
+A union can describe known alternatives, a protocol can name the operations a
+caller must provide, and a type parameter can preserve the relationship between
+an input and its result. Try both a supported call and a plausible misuse with
+ty. Check what downstream callers infer, whether the error is understandable,
+and whether existing valid calls still work. Never widen a type, cast a value,
+or suppress a diagnostic solely to make the checker pass.
 
 ## References
 

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+lesson=src/053_earn_pytorch.py
+uv sync --frozen --script "$lesson"
+script_python=$(uv python find --script "$lesson")
+exec uv run --frozen ty check --error-on-warning --python "$script_python" "$@"

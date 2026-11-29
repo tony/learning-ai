@@ -88,7 +88,7 @@ Quality Gates
     uv run pytest src/034a_convolution.py
     uv run ruff check src/034a_convolution.py
     uv run ruff format --check src/034a_convolution.py
-    uv run mypy --strict src/034a_convolution.py
+    ./scripts/typecheck src/034a_convolution.py
 
 Module Doctests
 ---------------
@@ -528,8 +528,9 @@ def demo(angles: Sequence[float] = (0.0, 45.0, 90.0, 135.0)) -> None:
     table = tuning(angles)
     header = f"{'kernel \\ line':<17}" + "".join(f"{a:<9g}" for a in angles)
     print(header.rstrip())
-    for a, row in zip(angles, table, strict=True):
-        print((f"{f'{a:g} deg':<17}" + "".join(f"{v:<9.3f}" for v in row)).rstrip())
+    for i, angle in enumerate(angles):
+        responses = "".join(f"{table[i, j]:<9.3f}" for j in range(len(angles)))
+        print(f"{f'{angle:g} deg':<17}{responses}".rstrip())
     maps = {line: conv2d(line_image(line), line_kernel(45.0)) for line in (45.0, 135.0)}
     scale = float(maps[45.0].max())
     for line, feature_map in maps.items():

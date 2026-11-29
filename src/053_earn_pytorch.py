@@ -61,10 +61,9 @@ Power-Up (this lesson — PyTorch):
 
 Dependencies
 ------------
-PyPI carries no torch wheel for Python 3.15, which CI runs, so torch is not a
-project dependency. The PEP 723 header above installs it from PyTorch's CPU
-index; run this file with ``uv run --script``. ``src/conftest.py`` keeps pytest
-from importing it where torch is absent.
+The project environment runs the NumPy lessons. The PEP 723 header above
+installs torch from PyTorch's CPU index. Run this file with ``uv run --script``.
+``src/conftest.py`` keeps pytest from importing it where torch is absent.
 
 Complexity Analysis
 -------------------
@@ -88,7 +87,7 @@ Quality Gates
     uv run --script src/053_earn_pytorch.py --doctest-only
     uv run ruff check src/053_earn_pytorch.py
     uv run ruff format --check src/053_earn_pytorch.py
-    uv run mypy src/053_earn_pytorch.py
+    ./scripts/typecheck src/053_earn_pytorch.py
 
 Module Doctests
 ---------------
@@ -251,9 +250,15 @@ def derivative(f: Callable[[torch.Tensor], torch.Tensor], x: float) -> float:
 
     >>> derivative(lambda t: t**3 + 2 * t, 2.0)
     14.0
+    >>> derivative(lambda t: torch.ones_like(t, requires_grad=True), 2.0)
+    Traceback (most recent call last):
+        ...
+    ValueError: The output must depend on the input tensor.
     """
     t = torch.tensor(x, dtype=torch.float64, requires_grad=True)
     f(t).backward()
+    if t.grad is None:
+        raise ValueError("The output must depend on the input tensor.")
     return float(t.grad.item())
 
 
@@ -277,6 +282,8 @@ def loss_and_grad_torch(w: Array, b: float, X: Array, y: Array, device: str = "c
     y_t = torch.as_tensor(y, dtype=torch.float64, device=device)
     loss = torch.nn.functional.binary_cross_entropy_with_logits(x_t @ w_t + b_t, y_t)
     loss.backward()
+    if w_t.grad is None or b_t.grad is None:
+        raise RuntimeError("Autograd did not compute the weight and bias gradients.")
     grad_w = np.asarray(w_t.grad.cpu().numpy(), dtype=np.float64)
     return float(loss.item()), grad_w, float(b_t.grad.item())
 

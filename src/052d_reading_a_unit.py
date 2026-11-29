@@ -103,7 +103,7 @@ Quality Gates
     uv run pytest src/052d_reading_a_unit.py
     uv run ruff check src/052d_reading_a_unit.py
     uv run ruff format --check src/052d_reading_a_unit.py
-    uv run mypy --strict src/052d_reading_a_unit.py
+    ./scripts/typecheck src/052d_reading_a_unit.py
 
 Module Doctests
 ---------------

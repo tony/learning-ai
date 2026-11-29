@@ -1,8 +1,7 @@
 """Keep pytest from importing lessons whose dependencies the project environment lacks.
 
-PyPI carries no torch wheel for Python 3.15, so torch is not a project
-dependency. A lesson that needs it installs it from its own PEP 723 header and
-runs with ``uv run --script``; collecting it here would fail on ``import torch``.
+The project environment contains NumPy. The PyTorch lesson installs the CPU
+build from its PEP 723 header. Run it with ``uv run --script``.
 """
 
 import importlib.util

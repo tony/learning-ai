@@ -82,7 +82,7 @@ Quality Gates
     uv run pytest --doctest-modules lesson.py -v
     uv run ruff check lesson.py
     uv run ruff format --check lesson.py
-    uv run mypy --strict lesson.py
+    ./scripts/typecheck lesson.py
 
 Module Doctests
 ---------------
